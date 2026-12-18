@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ton époque secrète</title>
+<meta name="claude:search" content="Page de tirage au sort secret pour une soirée déguisée. Chaque invité choisit son prénom, saisit son code personnel à quatre chiffres et découvre l'époque qui lui est attribuée. Aussi appelé tirage de thèmes ou Secret Santa de déguisements.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2b3a;--mute:#6b7785;--acc:#1f6f78;--accink:#fff;--line:#dcd8cf;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b22;--card:#1d2731;--ink:#eef1f4;--mute:#9aa7b4;--acc:#4fb3bf;--accink:#0d1a1f;--line:#2e3b48;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#141b22;--card:#1d2731;--ink:#eef1f4;--mute:#9aa7b4;--acc:#4fb3bf;--accink:#0d1a1f;--line:#2e3b48;--err:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 6px}
+p.sub{color:var(--mute);margin:0 0 20px;font-family:system-ui,sans-serif;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+button,input{font:inherit;font-family:system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 8px;font-size:1rem}
+button{cursor:pointer}
+button[disabled]{opacity:.5;cursor:default}
+button.n:hover{border-color:var(--acc)}
+button.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+button.d{color:var(--err);border-color:var(--err)}
+button.s{padding:4px 8px;font-size:.8rem}
+input{width:100%;box-sizing:border-box;text-align:center;letter-spacing:.3em;font-size:1.4rem}
+input.t{letter-spacing:normal;font-size:1rem;text-align:left;padding:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:8px}
+.card+.card{margin-top:14px}
+.big{font-size:2rem;margin:4px 0 10px;color:var(--acc)}
+.row{display:flex;gap:8px;margin-top:14px}.row button{flex:1}
+.msg{font-family:system-ui,sans-serif;color:var(--mute);font-size:.9rem;margin-top:12px}
+.err{color:var(--err)}
+.foot{margin-top:32px;text-align:center}
+.foot button{border:none;background:none;color:var(--mute);font-size:.8rem;text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.9rem}
+.tw{overflow-x:auto}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+textarea{width:100%;box-sizing:border-box;height:140px;margin-top:10px;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ton époque secrète</h1>
+<p class="sub" id="sub">Choisis ton prénom, puis saisis ton code personnel à 4 chiffres.</p>
+<div id="app"></div>
+<div class="foot"><button id="orgbtn">Organisateur</button></div>
+</main>
+<script id="data">window.DATA={"names":["Arthur","Mayeul","Alexis","Amaury","Antoine","Charles","Edgar.B","Edgar.D","Clément.P","Clément.A","Dimitri","Eliott","Augustin","Isabella","Hugo","Louis","Mathis","Romane","Théophile","Cléa","Adèle","Camille","Clément.C","Élise","Gaspard","Marin","Noah","Pénélope","Robin","Louison","Timothé","Valentine","Lola","Charly"],"enc":{"clea":{"c":"YI3c2jLyFWf/mrbeOMLEppdwQQeRD6qRqjBPASvZfg==","i":"+KslUTFuwcL/j3VD","s":"VIHkTVsgydElD5Nrqv18OQ=="},"hugo":{"c":"XJlX2kCTT2uo2CFDx8eMsMDDEEn+b2d6joR7KqY=","i":"4tfANWIz4aV4oIy1","s":"nddDZR2O4bsR1oeMXLsOJA=="},"lola":{"c":"kuieSiDExHRE8R59gYvbAzG8ygRIgEdHC0eJEwqMuw==","i":"+5g62qo1q2P223bh","s":"Ce1xQoSwK/cwkhFKMpecgw=="},"noah":{"c":"rD794cpl/R1FRQihh7X8kJYJ8gxazNVrMBE3xtDhifjN6SM=","i":"P7ApgA6rMDmqM5KX","s":"cUUeIdBnMOLs0gjj84gDLw=="},"adele":{"c":"1Z9JQ2naSrURkieokmqDgf9cU6jaDgA1cfMu8fzRi28=","i":"N9ZTHL56E0VNJth2","s":"FJZpWAwmCQXH7PHldh1zLg=="},"elise":{"c":"NrqUdNCuvJZ+ly/oUp8DECxIa9NKt0hAiwozkxU=","i":"WkpT5VpCRLvLkpo+","s":"9F2XSdFLdLAiE8cB3A1Qlw=="},"louis":{"c":"+eY/AyqoYcXELMdi6qt721mupJY3iXsejt+ONsxJeiYtTDo=","i":"ku6Q2V55ENj0uguF","s":"y7rZlgyGJCu+x/A3FdK8mA=="},"marin":{"c":"+/T+MqCXSNmPOJG8kTTKONPY/U+8qQ0wh6cuurfAWQ==","i":"oPfRD93P7wjKekSU","s":"Gh5SWwSWM+IPa6e2iqipHg=="},"robin":{"c":"VV1WFYR5+iDaHI93CM42DPh3lArSNUywqFIB62g=","i":"d2TZauD69EkAK8j0","s":"lNzHzmsGb2C+JxQw/63bFQ=="},"alexis":{"c":"N7zCaHSx3RZATW/wCx4Xv9ocRK1u54vMyyMrnXE2JQ==","i":"2PpbBn7Cta1FeXQW","s":"ng0lLq7SBRE2SJvAHQasBw=="},"amaury":{"c":"dfM9j1oulc8vz6L28e8AHmvcI/+BJBOwXx/BAK8=","i":"p0wR7S5fa1Ojm42B","s":"1sHJbRPOZA9vqT7svc/E9w=="},"arthur":{"c":"a53IXOiMZ0G6Cj7GW5ZtxHETapggonKAoET5vAIIbQ==","i":"iajOBO2lALAqbjX1","s":"HD2aSEoG64RfXHl6rdsHNQ=="},"charly":{"c":"xHrUGj27g8DmvfiS7jHX/XfNq9C458Tnkr6mA6k=","i":"RvfERrNqDOEEoTzs","s":"nqY3fOgvHiEbPA04Y2xR3g=="},"eliott":{"c":"QrQ3rlX29NapG6mML3bHOcipAHM8BGkSo4nUu+c=","i":"xIaMphj0DtXRBoyP","s":"PtucpMNJSgk8u4g8WG7HSQ=="},"mathis":{"c":"l5Q7WWttQ5aTmqrhz/Mjc2tMuAhWlj8vwEIZSF5hgKUsVks=","i":"DTqCrxZYBF9qD900","s":"+PZgxVooYFFhrVHuBLaenw=="},"mayeul":{"c":"RTvnafdxWADGMdiDWleJa0XgoS0rmt7v5/NDre8=","i":"oILdFAg1j4rMRfIW","s":"wlVa3Bqm7Hmz6HBZ9Y1Vaw=="},"romane":{"c":"6Xr8PhnrSS7sC4TJzCKumFWXbzRbuC4k06usYw==","i":"C0oOQmK3BeA8sdnt","s":"LJ4H+pBOGgI2+uLrsCB3IQ=="},"antoine":{"c":"RC7DmQ7oOW5CNAx9uCd9qTBcKN2CmgdfocpegXd6OA==","i":"wPRz5s34my9nTKUi","s":"ZZf3u3c4Oz84E7WvYrtDNw=="},"camille":{"c":"KOCkdTDnYDLN9+Wu6JGPIdBcffR+5OmeYZmjtas=","i":"0iSfKoWtl/VSSqtk","s":"FzorIzXHWS8RtQzPPdwAvg=="},"charles":{"c":"eVVIRbkKiMgUq3S4VSTDZproapqgsYOLn8catNU=","i":"rUuwWemH6DlQAs1r","s":"UjwWADQkdnjckvehFbDMqQ=="},"dimitri":{"c":"EIFlNyL78YqMinJjeMnE8iTR0uElF4pzwKA1bw==","i":"+ZCMQZrjBUASZmk7","s":"vFdC50qEus1A308Sdr6QvQ=="},"edgar-b":{"c":"Hx40LIB2s/ZBO2VdoLYJBQb0xvslQ6Qff+bHRM3q6XzymCc=","i":"YIckIyPWOk1OZeUw","s":"w3eDZQQ1MyCiN3hxjsmGvg=="},"edgar-d":{"c":"Nf7XieP8g0yYDjAZfgns9VWKMN3fzkr0/RZ5zYrLm9qf","i":"K4KNrlrmbL9DmllX","s":"wiP5m+5dJvX/83s4z9Fpfg=="},"gaspard":{"c":"0Y6ZJ+lVqMhET4bywhXXzkcIbjr5cFb1DGJkFY46v75azY0=","i":"4IQI7fFqODrW1CEM","s":"1D4XtdK7rjR0aIL0X/d7RQ=="},"louison":{"c":"mOnCY4brcvPfJfAT5efAgCk5fdz6N/jvedhrwBMwdqhc","i":"qJCgjCOPI0EYFcpa","s":"fgm7ACSad3RWvzpZLIFDFA=="},"timothe":{"c":"cHCz4LYsr7mZlnqZ5V7m/6cdrd5t8Sl62S/nnicFVA6V","i":"0wDgE++sasexnXqw","s":"oGjGX9hAQfSA+M64UfR8lA=="},"augustin":{"c":"8N1CWpkuF60ZM8gRu5cl6LpMfssyQkxxFej7Hg==","i":"g20FSRLhf/8mzFWB","s":"UkmDwfe2cRp6R/gxKQrL0w=="},"isabella":{"c":"ehgTCm32ras7003bIIZeKHeeKt2t7Q6JEouakas=","i":"NyFygmEZGMhmDzcB","s":"SHa01yeYHwGqIjv9SbsKjg=="},"penelope":{"c":"3MlnuIyuOgFQbFQaUjoUJI5ut9ueOOauTUurHlwprSG6","i":"ZY3yLdDtjeAlSewF","s":"tVBz9vHj8cwynCwH9F6nCw=="},"clement-a":{"c":"2IH53CUK0OAKsVKJVcZV/nAhbrhDQOKS7x7UgszF9ePWSMU=","i":"dDrlhtf9Bvogfqad","s":"PGGkLDqJVn2ZzQTmFKTmBA=="},"clement-c":{"c":"QtlqS44mQf3hnNhlMkd35Y3svifuj5PpiSmWCAZFqFE=","i":"FzPPJ0I0cB6/2VP3","s":"p6y8tnVWcdRbZDYCAllkIg=="},"clement-p":{"c":"SfwUMmsuRFpm9DcisQoH+ZfLKQxzdEEh0gdSCNLdmA==","i":"sfHIEuCTr3Lg0d26","s":"7bI8KZ426FSRbDTJYX+boA=="},"theophile":{"c":"ZzU2EpFvGVR89g6z1YGhW3YjfnZoBn4jSKxzwXbJs9M=","i":"na+OkfWHHNWP6Jh4","s":"s6S2Kvgob21oyQphLOBLng=="},"valentine":{"c":"3g3Pvd1/RphhyC/ESWuW6MLd/PuEOX5NDyqCFg==","i":"ArGsTslOCqGlnE3l","s":"nQN+t8CssZ1mqFEFwmjVLA=="}},"org":{"c":"e3OjKhx2Vj1yJb7UbSzrSnsHb4plNOH3Dpf8mjmXp1XXNpARZcRhAXXCQ9wFPDBnbwcJLogpVUOjWrP4UhNdDpatYOgwN9Am039YfPquPErMSnknhcMpZvkfPWfTu+yZl5m+wVVNkbdRavkuxyAkFHa71r2rkWNRb2adiBWEIuuMO6fuKrHFygqvWXXEBGRd3iKLslZ9TmFcLUn0nW9jXB88dY/HyGA24sSKoJE6wwI8wVaAy8pXCuIc1UZi6n1eL/vMTnLasXEsf1XTRVtpAhy4iWWm9BlJnUYzYGcqi7EruqweBkxM5KOajWG0x02eMpYBdPi3dVxQsMyWRedUXu/Ed7wQBFVsFHZaYp3ZC2hUDc18W9AhIJcIfqhyeJxJ9HROIsGjgrtFz8P8F8nxZciCIRkmA0+mhxj0KvFyZ5pOFIkci41n1S6R1iFk/FqzdT5yRR1oRkJqgYuEY6yEOcDt/+fhVlT3M/jtMplUGF5889Vszr3x88nKdvwZRRgJA/eV/UnkcQZzHUzzQxh0VsBnrzvUxGv6Yi+GZhTFv4cmiJuLum4BAtlxuUQV7dCKVE78ClD8wzJQ1BV2xXutCTGmDmVzVa4cDP7RxUKQaNZ8MVIwNXHhphhcyFOV1djt3SHztTMVNB750eEKOkWJkB1AN6FFtAknVr+DwJ1daJ/CEU78mSnV/Nen1mS6Q/yyXiN/q2RA8SmVQO4MjHxXYuw6c3xWQjISvgrXJKLuhTiYO7Y+cLpG6DQSyT6ZNezrqXISOhgiDTsTZFZn+35CIL+KwS6KLHmfgj9DRA9jG3qwVIGN+j5GgJ2Ijsgv5ofEPHt5ojMI7uCsls++7WKaWs+s5pC3aELaAoULN1lQt9sEco+i/fkhE5vPxsGbQrf2Zbc0SYfOlJ0L6QQd1P38BMiMJug8Ynf2IX5Fi6IYd94rCzzlnCmp+rfmNFmYyUS+uuoGNHxu4nOlNHq5mFQjDD7abwg5kQ1nh4IPOBLXAptlxhVE2SZ4rDKak7mW6KXsxDZV1Z/G1VureEGUh2g6Gvz+P09ho6wNjf/Zl1VFPsAX/SRkeIn/4Z4aZ8/kR6kHHCEiC3uw6UHWcVPqQf+uciQZMaOWYsxqKLWONDGClSCcFA9RkauDZ8H9OrDPNHNS7wIQY4jENQusgtgiI3tbieMUVcABdgSQx5urldKzxjNTLFeEVhx1KictEp1hXmyn8eLQ1UgalFxDU6DOLWeLXIukDofAvIvUygxc49dFglTsgfbLNe7ZMEdPSO2+Y2Wi/wbp2ZW0nOUEeAUXHpu4n8wruxn6NW2VET/BDEoW6Zf2dAUyxG1FhR2VfRs+0JB/sfXjQTIQkS99YN+UX6+MQEeut52Yk7liD3ZCumQPcptW46dVcIhIeW6uCu6r2VCm0rXV8OWHN2VhZKRVjRX9/k/yEJTr+mw/J1uw3sGCBOGhlvPNsSoD7dRpRGRP1X3zathpZ6O8HY5pnt+1V8NjCqbG2PBtnIxpUU/Tn+8i/+unPCX64xbM3jIz2J6Zk/163lwmyDfjTvC0/gFivcpk3xk4mynTsUKRsYDynEa9MUl+ZRiWUvUIehXFPaLQfUWtd7v9jSpennwsIqWSZcLkaiKS7gxwMi7XIuUPTQCoBNiIY1hvZ3JdZodHAI3zzdxX4TsOSMkEKaR+iGK0+yAaw8eocOkxecjA/vFRVBaa0wu4V9oh/bKgbxqKbmowjXWtlqRAj7WA3M6JxmPtE2AR0nk5XPYm5PmSOHpVnLnU1ldt7jAvUXa48N4FbjJwIlqoxcnSunes/XuRQX5DEmyDer1gYjxG/z/GIRjpPgRUgClmbgJHNJVKQyI1H4CWQzHMc4bVSAkBdgiRhFswD0R5","i":"Jyr6pa6GRyZ8OQT1","s":"z7HmUHBhQhMniSXAuPz+xA=="},"it":250000};</script>
+<script>
+const DATA=window.DATA;
+const THEMES={
+prehistoire:["Préhistoire","Peaux de bête, fourrure, massue, peinture de guerre, os en accessoires."],
+antiquite:["Antiquité","Toge, pharaon, gladiateur, déesse grecque, centurion, couronne de laurier."],
+moyenage:["Moyen Âge","Chevalier, roi, reine, sorcière, paysan, moine, armure en carton."],
+pirates:["Pirates / Vikings","Capitaine, corsaire, bandana, cache-œil, ou guerrier nordique en fourrure."],
+xviii:["XVIIIe siècle","Versailles (perruque, robe à panier, marquis) ou Révolution française (sans-culotte, cocarde)."],
+farwest:["Far West / ruée vers l'or","Cow-boy, shérif, hors-la-loi, saloon, chercheur d'or avec pelle et pioche."],
+belleepoque:["Belle Époque","Haut-de-forme, canotier, ombrelle, robe à corset, moustache, cabaret."],
+"70-80":["Années 70-80","Hippie, disco, pattes d'eph, fluo, épaulettes, aérobic."],
+"2000":["Années 2000","Y2K, jean taille basse, strass, lunettes teintées, déguisement de boys band."],
+futur:["Futur 2100","Robot, astronaute, cyberpunk, extraterrestre, combinaison métallisée."]};
+const TK=Object.keys(THEMES);
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const app=document.getElementById('app'),sub=document.getElementById('sub');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const f64=u=>btoa(String.fromCharCode(...u));
+async function key(pass,salt,usage){
+ const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:DATA.it,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,[usage]);
+}
+async function dec(pass,o){
+ const k=await key(pass,b64(o.s),'decrypt');
+ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.i)},k,b64(o.c));
+ return JSON.parse(new TextDecoder().decode(p));
+}
+async function encr(pass,obj){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const k=await key(pass,salt,'encrypt');
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj))));
+ return {s:f64(salt),i:f64(iv),c:f64(ct)};
+}
+let fails=0,lock=0;
+function home(){
+ sub.textContent='Choisis ton prénom, puis saisis ton code personnel à 4 chiffres.';
+ const g=el('div','grid');
+ DATA.names.forEach(n=>{const b=el('button','n',n);b.onclick=()=>ask(n);g.append(b)});
+ app.replaceChildren(g);
+}
+function ask(n){
+ const c=el('div','card'),i=el('input');i.type='text';i.inputMode='numeric';i.maxLength=4;i.placeholder='••••';i.autocomplete='off';
+ const m=el('p','msg','Code de '+n+' :'),e=el('p','msg err');
+ const r=el('div','row'),ok=el('button','p','Valider'),back=el('button','','Retour');
+ back.onclick=home;
+ const go=async()=>{
+  if(Date.now()<lock){e.textContent='Patiente quelques secondes avant de réessayer.';return}
+  if(!/^\d{4}$/.test(i.value)){e.textContent='Le code comporte 4 chiffres.';return}
+  ok.disabled=true;e.textContent='';
+  try{const d=await dec(i.value+':'+slug(n),DATA.enc[slug(n)]);try{localStorage.setItem('me',JSON.stringify([n,i.value]))}catch(x){}show(n,d.t)}
+  catch(x){fails++;lock=Date.now()+Math.min(30,fails*2)*1000;e.textContent='Code incorrect.';ok.disabled=false}
+ };
+ ok.onclick=go;i.onkeydown=ev=>{if(ev.key==='Enter')go()};
+ r.append(ok,back);c.append(m,i,e,r);app.replaceChildren(c);i.focus();
+}
+function show(n,t){
+ const T=THEMES[t]||[t,''];sub.textContent='Voici ton thème, ne le dis à personne.';
+ const c=el('div','card');
+ c.append(el('div','msg',n+', ton époque est :'),el('div','big',T[0]),el('p','',T[1]),el('p','msg',"L'interprétation est libre. Tu peux revenir sur cette page avec ton code pour le revoir."));
+ const b=el('button','',"Ce n'est pas moi");b.style.marginTop='14px';
+ b.onclick=()=>{try{localStorage.removeItem('me')}catch(x){}home()};
+ c.append(b);app.replaceChildren(c);
+}
+/* ---------- Espace organisateur ---------- */
+let P=null,rows=[],changed=new Set(),note='',confirmReboot=false;
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const okCode=(c,used)=>!used.has(c)&&!/^(\d)\1{3}$/.test(c);
+function newCode(used){let c;do{c=String(1000+rnd(9000))}while(!okCode(c,used));return c}
+function counts(){const m={};TK.forEach(k=>m[k]=0);rows.forEach(r=>m[r.t]++);return m}
+function addPerson(n){
+ n=n.trim();
+ if(!n)return 'Saisis un prénom.';
+ if(!slug(n))return 'Prénom invalide.';
+ if(rows.some(r=>slug(r.n)===slug(n)))return 'Ce prénom existe déjà.';
+ if(rows.length>=40)return 'Maximum 40 participants (4 par époque).';
+ const m=counts(),min=Math.min(...Object.values(m)),cand=TK.filter(k=>m[k]===min);
+ rows.push({n,c:newCode(new Set(rows.map(r=>r.c))),t:cand[rnd(cand.length)]});
+ changed.add(slug(n));return '';
+}
+function reboot(){
+ const n=rows.length;if(!n)return;
+ const k=n<=30?Math.min(10,Math.ceil(n/3)):10,base=Math.floor(n/k),extra=n%k;
+ const pool=[];shuffle(TK).slice(0,k).forEach((t,i)=>{for(let j=0;j<base+(i<extra?1:0);j++)pool.push(t)});
+ const ps=shuffle(pool),used=new Set();
+ rows=rows.map((r,i)=>{const c=newCode(used);used.add(c);return {n:r.n,c,t:ps[i]}});
+ changed=new Set(rows.map(r=>slug(r.n)));
+}
+async function exportPage(st){
+ const enc={};let i=0;
+ for(const r of rows){const s=slug(r.n);
+  enc[s]=(changed.has(s)||!DATA.enc[s])?await encr(r.c+':'+s,{t:r.t}):DATA.enc[s];
+  st.textContent='Chiffrement '+(++i)+'/'+rows.length+'…'}
+ const org=await encr(P,rows);
+ const nd={names:rows.map(r=>r.n),enc,org,it:DATA.it};
+ const src=await (await fetch(location.href.split('#')[0].split('?')[0])).text();
+ const re=/<script id="data">[\s\S]*?<\/script>/;
+ if(!re.test(src))throw new Error('src');
+ const out=src.replace(re,()=>'<script id="data">window.DATA='+JSON.stringify(nd)+';<\/script>');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';
+ document.body.append(a);a.click();a.remove();
+ DATA.enc=enc;DATA.names=nd.names;DATA.org=org;changed.clear();
+}
+function orgView(){
+ sub.textContent='Espace organisateur';
+ const root=el('div');
+ const c1=el('div','card'),cn=counts();
+ c1.append(el('div','msg',rows.length+' participants. Répartition : '+TK.map(k=>THEMES[k][0]+' '+cn[k]).join(' · ')));
+ const tw=el('div','tw'),tb=el('table'),h=el('tr');
+ ['Prénom','Code','Époque',''].forEach(x=>h.append(el('th','',x)));tb.append(h);
+ rows.forEach((o,idx)=>{const tr=el('tr'),td=el('td'),b=el('button','d s','Retirer');
+  b.onclick=()=>{changed.delete(slug(o.n));rows.splice(idx,1);note='';orgView()};
+  td.append(b);tr.append(el('td','',o.n),el('td','',o.c),el('td','',(THEMES[o.t]||[o.t])[0]),td);tb.append(tr)});
+ tw.append(tb);c1.append(tw);
+ const c2=el('div','card'),ni=el('input','t');ni.type='text';ni.placeholder='Prénom à ajouter';
+ const ab=el('button','p','Ajouter'),r1=el('div','row'),er=el('p','msg err',note);
+ const add=()=>{note=addPerson(ni.value);orgView()};
+ ab.onclick=add;ni.onkeydown=ev=>{if(ev.key==='Enter')add()};
+ r1.append(ab);c2.append(ni,r1,er);
+ if(!confirmReboot){
+  const rb=el('button','d','Tout relancer (époques et codes)');rb.style.marginTop='14px';rb.style.width='100%';
+  rb.onclick=()=>{confirmReboot=true;orgView()};c2.append(rb);
+ }else{
+  const r2=el('div','row'),y=el('button','d','Oui, tout relancer'),no=el('button','','Annuler');
+  y.onclick=()=>{reboot();confirmReboot=false;note='';orgView()};no.onclick=()=>{confirmReboot=false;orgView()};
+  r2.append(y,no);c2.append(el('p','msg err','Tous les codes et toutes les époques seront retirés au sort. Tu devras renvoyer les codes.'),r2);
+ }
+ const c3=el('div','card'),st=el('p','msg',changed.size?'Modifications non publiées : '+changed.size+' (ajouts, retraits ou relance).':'Aucune modification en attente.');
+ const eb=el('button','p','Télécharger la page mise à jour');eb.style.width='100%';
+ eb.onclick=async()=>{eb.disabled=true;try{await exportPage(st);st.textContent="Fichier téléchargé (index.html). Remplace la page hébergée par ce fichier pour que les invités voient les changements.";orgView()}catch(x){eb.disabled=false;st.textContent="Impossible de générer le fichier. Ouvre cette page depuis son adresse hébergée (pas depuis un fichier local) et réessaie."}};
+ c3.append(eb,st,el('p','msg','Les changements ne sont visibles des invités qu\'après avoir remplacé le fichier hébergé.'));
+ const c4=el('div','card'),ta=el('textarea');ta.readOnly=true;ta.value=rows.map(o=>o.n+' : '+o.c).join('\n');
+ c4.append(el('p','msg','Codes à envoyer à chaque invité (copie-colle) :'),ta);
+ const bk=el('button','','Quitter l\'espace organisateur');bk.style.marginTop='14px';bk.onclick=()=>{P=null;rows=[];home()};
+ root.append(c1,c2,c3,c4,bk);app.replaceChildren(root);
+}
+document.getElementById('orgbtn').onclick=()=>{
+ sub.textContent='Espace organisateur';
+ const c=el('div','card'),i=el('input','t');i.type='password';i.placeholder='Mot de passe';
+ const e=el('p','msg err'),r=el('div','row'),ok=el('button','p','Ouvrir'),back=el('button','','Retour');
+ back.onclick=home;
+ const go=async()=>{
+  ok.disabled=true;e.textContent='';
+  try{rows=await dec(i.value,DATA.org);P=i.value;changed=new Set();note='';confirmReboot=false;orgView()}
+  catch(x){e.textContent='Mot de passe incorrect.';ok.disabled=false}
+ };
+ ok.onclick=go;i.onkeydown=ev=>{if(ev.key==='Enter')go()};
+ r.append(ok,back);c.append(i,e,r);app.replaceChildren(c);i.focus();
+};
+(async()=>{
+ try{const m=JSON.parse(localStorage.getItem('me')||'null');if(m){const d=await dec(m[1]+':'+slug(m[0]),DATA.enc[slug(m[0])]);show(m[0],d.t);return}}catch(x){}
+ home();
+})();
+</script>
+</body>
+</html>
